@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de Asociación</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css" rel="stylesheet">
+	<link href="/css/styles.css" rel="stylesheet" th:href="@{/css/styles.css}">
+
+	  <style>
+
+	      
+	    </style>
+	</head>
+	<body>
+	    <!-- Navigation Bar -->
+	    <nav class="navbar navbar-expand-lg navbar-dark">
+	        <div class="container">
+	            <a class="navbar-brand logo" href="/menu">SportTeam</a>
+	            <div class="collapse navbar-collapse">
+	                <ul class="navbar-nav ml-auto">
+	                    <li class="nav-item">
+	                        <a class="nav-link" href="/menu"><i class="fas fa-home"></i> Inicio</a>
+	                    </li>
+	                    <li class="nav-item">
+	                        <a class="nav-link" href="/lista"><i class="fas fa-building"></i> Asociaciones</a>
+	                    </li>
+	                </ul>
+	            </div>
+	        </div>
+	    </nav>
+
+	    <!-- Main Content -->
+	    <div class="main-content">
+	        <div class="container">
+	            <div class="card shadow-sm">
+	                <div class="card-header">
+	                    <h2><i class="fas fa-building"></i> 
+	                        <span th:text="${asociacion.id == null} ? 'Nueva Asociación' : 'Editar Asociación'"></span>
+	                    </h2>
+	                </div>
+	                <div class="card-body">
+	                    <form th:action="@{/guardarAsociacion}" th:object="${asociacion}" method="post">
+	                        <input type="hidden" th:field="*{id}">
+	                        
+	                        <div class="form-group">
+	                            <label><i class="fas fa-signature"></i> Nombre:</label>
+	                            <input type="text" class="form-control" th:field="*{nombre}" required>
+	                        </div>
+	                        
+	                        <div class="form-group">
+	                            <label><i class="fas fa-globe"></i> País:</label>
+	                            <input type="text" class="form-control" th:field="*{pais}" required>
+	                        </div>
+	                        
+	                        <div class="form-group">
+	                            <label><i class="fas fa-user-tie"></i> Presidente:</label>
+	                            <input type="text" class="form-control" th:field="*{presidente}" required>
+	                        </div>
+
+	                        <div class="text-center mt-4">
+	                            <button type="submit" class="btn btn-primary mr-3">
+	                                <i class="fas fa-save"></i> 
+	                                <span th:text="${asociacion.id == null} ? 'Guardar' : 'Actualizar'"></span>
+	                            </button>
+	                            <a href="/lista" class="btn btn-secondary">
+	                                <i class="fas fa-times"></i> Cancelar
+	                            </a>
+	                        </div>
+	                    </form>
+	                </div>
+	            </div>
+	        </div>
+	    </div>
+
+	    <!-- Footer -->
+	    <footer class="footer">
+	        <div class="container">
+	            <div class="row">
+	                <div class="col-md-6 text-center text-md-left mb-3 mb-md-0">
+	                    <h5>SportTeam</h5>
+	                    <p>Gestión profesional de equipos deportivos</p>
+	                </div>
+	                <div class="col-md-6 text-center text-md-right">
+	                    <div class="social-icons">
+	                        <a href="#"><i class="fab fa-facebook"></i></a>
+	                        <a href="#"><i class="fab fa-twitter"></i></a>
+	                        <a href="#"><i class="fab fa-instagram"></i></a>
+	                        <a href="#"><i class="fab fa-linkedin"></i></a>
+	                    </div>
+	                </div>
+	            </div>
+	        </div>
+	    </footer>
+
+	    <!-- Scripts -->
+	    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+	    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+	    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.min.js"></script>
+	</body>
+	</html>

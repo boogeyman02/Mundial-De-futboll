@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión Futbolística</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- AOS CSS para animaciones -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+		* {
+		           margin: 0;
+		           padding: 0;
+		           box-sizing: border-box;
+		       }
+
+		       body {
+		           font-family: 'Poppins', sans-serif;
+		           background-image: url('https://images.unsplash.com/photo-1508098682722-e99c43a406b2?q=80');
+		           background-size: cover;
+		           background-attachment: fixed;
+		           background-position: center;
+		           min-height: 100vh;
+		           display: flex;
+		           flex-direction: column;
+		       }
+
+		       .navbar {
+		           background: rgba(0, 0, 0, 0.8) !important;
+		           backdrop-filter: blur(10px);
+		       }
+
+		       .navbar-brand, .nav-link {
+		           color: white !important;
+		           transition: color 0.3s ease;
+		       }
+
+		       .nav-link:hover {
+		           color: #ffd700 !important;
+		           transform: translateY(-2px);
+		       }
+
+		       .logo {
+		           font-size: 1.8rem;
+		           font-weight: bold;
+		           background: linear-gradient(45deg, #ffd700, #ff6b6b);
+		           -webkit-background-clip: text;
+		           -webkit-text-fill-color: transparent;
+		       }
+
+		       .main-content {
+		           flex: 1;
+		           padding: 4rem 0;
+		           position: relative;
+		       }
+
+		       .main-content::before {
+		           content: '';
+		           position: absolute;
+		           top: 0;
+		           left: 0;
+		           right: 0;
+		           bottom: 0;
+		           background: rgba(0, 0, 0, 0.7);
+		           z-index: -1;
+		       }
+
+		       .card {
+		           background: rgba(255, 255, 255, 0.1);
+		           backdrop-filter: blur(5px);
+		           border: 1px solid rgba(255, 255, 255, 0.2);
+		           transition: all 0.3s ease;
+		       }
+
+		       .card:hover {
+		           transform: translateY(-10px);
+		           box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+		           background: rgba(255, 255, 255, 0.2);
+		       }
+
+		       .card i {
+		           font-size: 3rem;
+		           color: #ffd700;
+		           margin-bottom: 1.5rem;
+		           transition: transform 0.3s ease;
+		       }
+
+		       .card:hover i {
+		           transform: scale(1.2);
+		       }
+
+		       .card h3 {
+		           color: white;
+		           font-size: 1.5rem;
+		           margin-bottom: 1rem;
+		       }
+
+		       .card p {
+		           color: rgba(255, 255, 255, 0.8);
+		       }
+
+		       .footer {
+		           background: rgba(0, 0, 0, 0.9);
+		           color: white;
+		           padding: 2rem 0;
+		           margin-top: auto;
+		       }
+
+		       .social-icons a {
+		           color: white;
+		           margin: 0 10px;
+		           font-size: 1.5rem;
+		           transition: all 0.3s ease;
+		       }
+
+		       .social-icons a:hover {
+		           color: #ffd700;
+		           transform: translateY(-5px);
+		       }
+
+		       @media (max-width: 768px) {
+		           .navbar-collapse {
+		               background: rgba(0, 0, 0, 0.9);
+		               padding: 1rem;
+		               border-radius: 10px;
+		           }
+		       }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand logo" href="#">SGF</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="verJugador">Jugadores</a></li>
+                    <li class="nav-item"><a class="nav-link" href="clubslista">Clubes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="VerCompeticion">Competiciones</a></li>
+                    <li class="nav-item"><a class="nav-link" href="VerEntrenador">Entrenadores</a></li>
+                    <li class="nav-item"><a class="nav-link" href="VerAsociacion">Asociaciones</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <a href="/jugadores/lista" class="card text-center p-4 text-decoration-none">
+                        <i class="fas fa-users"></i>
+                        <h3>Jugadores</h3>
+                        <p>Gestionar información de jugadores</p>
+                    </a>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <a href="clubslista" class="card text-center p-4 text-decoration-none">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>Clubes</h3>
+                        <p>Administrar clubes deportivos</p>
+                    </a>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <a href="VerCompeticion" class="card text-center p-4 text-decoration-none">
+                        <i class="fas fa-trophy"></i>
+                        <h3>Competiciones</h3>
+                        <p>Gestionar torneos y competencias</p>
+                    </a>
+                </div>
+				
+				
+				
+                <div class="col-md-6" data-aos="fade-up" data-aos-delay="400">
+                    <a href="VerEntrenador" class="card text-center p-4 text-decoration-none">
+                        <i class="fas fa-user-tie"></i>
+                        <h3>Entrenadores</h3>
+                        <p>Administrar cuerpo técnico</p>
+                    </a>
+                </div>
+				
+				
+				
+				
+				
+				
+                <div class="col-md-6" data-aos="fade-up" data-aos-delay="500">
+                    <a href="lista"  class="card text-center p-4 text-decoration-none">
+                        <i class="fas fa-building"></i>
+                        <h3>Asociaciones</h3>
+                        <p>Gestionar asociaciones deportivas</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container text-center">
+            <div class="row">
+                <div class="col-12">
+                    <h4>Sistema de Gestión Futbolística</h4>
+                    <p>Gestiona tu club de fútbol de manera eficiente</p>
+                    <div class="social-icons my-3">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                    <p class="mb-0">© 2024 SGF. Todos los derechos reservados.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+
+        // Ajustar padding-top del main-content según altura del navbar
+        document.addEventListener('DOMContentLoaded', function() {
+            const navbar = document.querySelector('.navbar');
+            const mainContent = document.querySelector('.main-content');
+            mainContent.style.paddingTop = navbar.offsetHeight + 'px';
+        });
+    </script>
+</body>
+</html>
